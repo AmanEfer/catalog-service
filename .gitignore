@@ -1,33 +1,24 @@
-HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+### Maven ###
+.mvn
+mvnw.cmd
+mvnw
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+### .gitattributes ###
+.gitattributes
 
-### VS Code ###
-.vscode/
+### Ignore .env ###
+.env
+
+### Temporary files ###
+/src/main/resources/temp/data.sql
