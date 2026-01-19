@@ -1,15 +1,6 @@
-server:
-  port: 8080
-
 spring:
   application:
     name: catalog-service
-
-  datasource:
-    driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/ticketflow
-    username: ${POSTGRES_USER}
-    password: ${POSTGRES_PASSWORD}
 
   jpa:
     hibernate:
@@ -18,7 +9,3 @@ spring:
       hibernate:
         show_sql: true
         format_sql: true
-
-  sql:
-    init:
-      mode: always
