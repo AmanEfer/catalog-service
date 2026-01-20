@@ -3,8 +3,9 @@ package com.amanefer.catalog.event.controller;
 import com.amanefer.catalog.event.dto.EventResponse;
 import com.amanefer.catalog.event.service.EventService;
 import com.amanefer.catalog.seat.dto.SeatResponse;
-import com.amanefer.common.booking.SeatHoldRequest;
 import com.amanefer.common.booking.SeatHoldResponse;
+import com.amanefer.common.dto.UserDataRequest;
+import com.amanefer.common.payment.PaymentResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,12 +40,21 @@ public class EventController {
     public ResponseEntity<SeatHoldResponse> reserveSeat(
             @PathVariable("eventId") UUID eventId,
             @PathVariable("seatId") Long seatId,
-            @RequestBody SeatHoldRequest request
+            @RequestBody UserDataRequest userData
     ) {
-        boolean isHold = eventService.reserveSeat(eventId, seatId, request);
+        boolean isHold = eventService.reserveSeat(eventId, seatId, userData);
 
         return isHold
                 ? ResponseEntity.ok().body(new SeatHoldResponse(true))
                 : ResponseEntity.status(HttpStatus.CONFLICT).body(new SeatHoldResponse(false));
+    }
+
+    @PostMapping("/{eventId}/seats/{seatId}/pay")
+    public PaymentResponse pay(
+            @PathVariable("eventId") UUID eventId,
+            @PathVariable("seatId") Long seatId,
+            @RequestBody UserDataRequest userData
+    ) {
+        return eventService.pay(eventId, seatId, userData);
     }
 }

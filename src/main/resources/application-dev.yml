@@ -7,3 +7,6 @@ spring:
 
 booking-service:
   base-url: http://booking-service:8081
+
+payment-service:
+  base-url: http://payment-service:8082
