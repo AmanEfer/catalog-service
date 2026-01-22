@@ -1,11 +1,11 @@
 package com.amanefer.catalog.event.controller;
 
 import com.amanefer.catalog.event.dto.EventResponse;
+import com.amanefer.catalog.event.dto.PaymentResponse;
+import com.amanefer.catalog.event.dto.SeatHoldResponse;
+import com.amanefer.catalog.event.dto.UserDataRequest;
 import com.amanefer.catalog.event.service.EventService;
 import com.amanefer.catalog.seat.dto.SeatResponse;
-import com.amanefer.common.booking.SeatHoldResponse;
-import com.amanefer.common.dto.UserDataRequest;
-import com.amanefer.common.payment.PaymentResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,15 +1,15 @@
 package com.amanefer.catalog.event.service;
 
 import com.amanefer.catalog.event.dto.EventResponse;
+import com.amanefer.catalog.event.dto.PaymentResponse;
+import com.amanefer.catalog.event.dto.SeatSelectionRequest;
+import com.amanefer.catalog.event.dto.UserDataRequest;
 import com.amanefer.catalog.event.external.clients.booking.BookingClient;
 import com.amanefer.catalog.event.external.clients.payment.PaymentClient;
 import com.amanefer.catalog.event.mapper.EventMapper;
 import com.amanefer.catalog.event.repository.EventRepository;
 import com.amanefer.catalog.seat.dto.SeatResponse;
 import com.amanefer.catalog.seat.service.SeatService;
-import com.amanefer.common.dto.SeatSelectionRequest;
-import com.amanefer.common.dto.UserDataRequest;
-import com.amanefer.common.payment.PaymentResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

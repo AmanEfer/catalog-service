@@ -1,6 +1,6 @@
 package com.amanefer.catalog.event.external.clients.booking;
 
-import com.amanefer.common.dto.SeatSelectionRequest;
+import com.amanefer.catalog.event.dto.SeatSelectionRequest;
 
 public interface BookingClient {
 
