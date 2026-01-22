@@ -1,8 +1,8 @@
 package com.amanefer.catalog.event.service;
 
 import com.amanefer.catalog.event.dto.EventResponse;
-import com.amanefer.catalog.event.external.booking.BookingHttpClient;
-import com.amanefer.catalog.event.external.payment.PaymentHttpClient;
+import com.amanefer.catalog.event.external.clients.booking.BookingClient;
+import com.amanefer.catalog.event.external.clients.payment.PaymentClient;
 import com.amanefer.catalog.event.mapper.EventMapper;
 import com.amanefer.catalog.event.repository.EventRepository;
 import com.amanefer.catalog.seat.dto.SeatResponse;
@@ -24,17 +24,15 @@ public class EventService {
     private final EventRepository eventRepository;
     private final EventMapper eventMapper;
     private final SeatService seatService;
-    private final BookingHttpClient bookingHttpClient;
-    private final PaymentHttpClient paymentHttpClient;
+    private final BookingClient bookingClient;
+    private final PaymentClient paymentClient;
 
-    @Transactional(readOnly = true)
     public List<EventResponse> getAllEvents() {
         return eventRepository.findAll().stream()
                 .map(eventMapper::toResponse)
                 .toList();
     }
 
-    @Transactional(readOnly = true)
     public List<SeatResponse> getSeatByEventId(UUID eventId) {
         return seatService.getSeatsByEventId(eventId);
     }
@@ -48,7 +46,7 @@ public class EventService {
                 .userId(userData.userId())
                 .build();
 
-        return bookingHttpClient.holdSeat(request);
+        return bookingClient.holdSeat(request);
     }
 
     @Transactional
@@ -59,6 +57,6 @@ public class EventService {
                 .seatId(seatId)
                 .build();
 
-        return paymentHttpClient.pay(request);
+        return paymentClient.pay(request);
     }
 }
