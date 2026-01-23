@@ -18,7 +18,7 @@ mvnw
 .gitattributes
 
 ### Ignore .env ###
-.env
+catalog-core/.env
 
 ### Temporary files ###
-/src/main/resources/temp/data.sql
+/catalog-core/src/main/resources/temp/data.sql
