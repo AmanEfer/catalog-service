@@ -12,3 +12,7 @@ spring:
 
 clients:
   implementation: feign
+
+app:
+  jms:
+    order-paid-topic: "order.paid.topic"
