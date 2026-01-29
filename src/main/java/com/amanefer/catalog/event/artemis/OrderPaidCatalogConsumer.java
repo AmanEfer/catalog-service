@@ -15,9 +15,8 @@ public class OrderPaidCatalogConsumer {
             destination = "${app.jms.order-paid-topic}",
             containerFactory = "jmsListenerContainerFactory"
     )
-    public void listen(OrderPaidEvent orderPaidEvent) {
-        log.info("OrderPaidEventConsumer.listen(): Recieved OrderPaidEvent: {}", orderPaidEvent);
-
-
+    public void listen(OrderPaidEvent event) {
+        log.info("Recieved event: orderId={}, eventId={}, seatId={}",
+                event.orderId(), event.eventId(), event.seatId());
     }
 }
