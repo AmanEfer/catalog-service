@@ -1,10 +1,11 @@
 package com.amanefer.catalog.event.config;
 
-import com.amanefer.catalog.event.dto.OrderPaidEvent;
+import com.amanefer.catalog.event.config.props.JmsProperties;
 import com.amanefer.catalog.exception.CatalogJmsErrorHandler;
 import jakarta.jms.ConnectionFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jms.annotation.EnableJms;
@@ -14,24 +15,18 @@ import org.springframework.jms.support.converter.MessageConverter;
 import org.springframework.jms.support.converter.MessageType;
 import org.springframework.util.ErrorHandler;
 
-import java.util.Map;
-
 @Slf4j
 @Configuration
 @EnableJms
+@EnableConfigurationProperties(JmsProperties.class)
 public class JmsConfig {
 
     @Bean
-    public MessageConverter messageConverter() {
+    public MessageConverter messageConverter(JmsProperties jmsProperties) {
         var converter = new JacksonJsonMessageConverter();
         converter.setTargetType(MessageType.TEXT);
         converter.setTypeIdPropertyName("_type");
-        converter.setTypeIdMappings(
-                Map.of(
-                        OrderPaidEvent.class.getSimpleName(),
-                        OrderPaidEvent.class
-                )
-        );
+        converter.setTypeIdMappings(jmsProperties.typeMappings());
 
         return converter;
     }
