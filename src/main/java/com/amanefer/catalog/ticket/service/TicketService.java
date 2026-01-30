@@ -1,6 +1,5 @@
 package com.amanefer.catalog.ticket.service;
 
-import com.amanefer.catalog.event.clients.booking.BookingClient;
 import com.amanefer.catalog.event.dto.jms.OrderPaidEvent;
 import com.amanefer.catalog.event.repository.EventRepository;
 import com.amanefer.catalog.seat.repository.SeatRepository;
