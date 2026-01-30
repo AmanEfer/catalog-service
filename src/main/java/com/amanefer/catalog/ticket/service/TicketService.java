@@ -20,7 +20,6 @@ public class TicketService {
     private final TicketRepository ticketRepository;
     private final EventRepository eventRepository;
     private final SeatRepository seatRepository;
-    private final BookingClient bookingClient;
 
     @Transactional
     public void createTicket(OrderPaidEvent orderPaidEvent) {
@@ -44,8 +43,6 @@ public class TicketService {
         var ticket = new Ticket(event, seat, orderPaidEvent.orderId());
 
         ticketRepository.save(ticket);
-
-        bookingClient.releaseSeat(orderPaidEvent.orderId(), orderPaidEvent.seatId());
 
         log.info("Ticket has been created: orderId={}, eventId={}, seatId={}",
                 orderPaidEvent.orderId(), ticket.getId(), seat.getId());
