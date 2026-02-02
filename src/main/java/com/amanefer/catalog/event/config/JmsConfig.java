@@ -1,7 +1,6 @@
 package com.amanefer.catalog.event.config;
 
 import com.amanefer.catalog.event.config.props.JmsProperties;
-import com.amanefer.catalog.exception.CatalogJmsErrorHandler;
 import jakarta.jms.ConnectionFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -13,7 +12,6 @@ import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 import org.springframework.jms.support.converter.JacksonJsonMessageConverter;
 import org.springframework.jms.support.converter.MessageConverter;
 import org.springframework.jms.support.converter.MessageType;
-import org.springframework.util.ErrorHandler;
 
 @Slf4j
 @Configuration
@@ -34,20 +32,13 @@ public class JmsConfig {
     @Bean
     public DefaultJmsListenerContainerFactory jmsListenerContainerFactory(
             @Qualifier("jmsConnectionFactory") ConnectionFactory connectionFactory,
-            MessageConverter messageConverter,
-            ErrorHandler errorHandler
+            MessageConverter messageConverter
     ) {
         var factory = new DefaultJmsListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
         factory.setMessageConverter(messageConverter);
         factory.setPubSubDomain(true);
-        factory.setErrorHandler(errorHandler);
 
         return factory;
-    }
-
-    @Bean
-    public ErrorHandler errorHandler() {
-        return new CatalogJmsErrorHandler();
     }
 }
