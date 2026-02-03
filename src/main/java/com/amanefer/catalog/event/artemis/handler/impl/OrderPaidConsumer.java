@@ -3,7 +3,7 @@ package com.amanefer.catalog.event.artemis.handler.impl;
 import com.amanefer.catalog.event.artemis.JmsEventMapper;
 import com.amanefer.catalog.event.dto.jms.EventType;
 import com.amanefer.catalog.event.artemis.handler.EventHandler;
-import com.amanefer.catalog.event.dto.OrderPaidEvent;
+import com.amanefer.catalog.event.dto.jms.OrderPaidEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
