@@ -1,7 +1,7 @@
 package com.amanefer.catalog.event.artemis.handler.impl;
 
 import com.amanefer.catalog.event.artemis.JmsEventMapper;
-import com.amanefer.catalog.event.artemis.dto.EventType;
+import com.amanefer.catalog.event.dto.jms.EventType;
 import com.amanefer.catalog.event.artemis.handler.EventHandler;
 import com.amanefer.catalog.event.dto.OrderPaidEvent;
 import lombok.RequiredArgsConstructor;

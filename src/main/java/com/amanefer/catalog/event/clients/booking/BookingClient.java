@@ -1,4 +1,4 @@
-package com.amanefer.catalog.event.external.clients.booking;
+package com.amanefer.catalog.event.clients.booking;
 
 import com.amanefer.catalog.event.dto.SeatSelectionRequest;
 

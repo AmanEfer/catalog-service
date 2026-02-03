@@ -1,7 +1,7 @@
-package com.amanefer.catalog.event.external.clients.booking.impl;
+package com.amanefer.catalog.event.clients.booking.impl;
 
 import com.amanefer.catalog.event.dto.SeatSelectionRequest;
-import com.amanefer.catalog.event.external.clients.booking.BookingClient;
+import com.amanefer.catalog.event.clients.booking.BookingClient;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

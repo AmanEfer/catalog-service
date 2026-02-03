@@ -1,6 +1,6 @@
 package com.amanefer.catalog.event.artemis;
 
-import com.amanefer.catalog.event.artemis.dto.EnvelopeEvent;
+import com.amanefer.catalog.event.dto.jms.EnvelopeEvent;
 import com.amanefer.catalog.event.artemis.handler.EventHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
