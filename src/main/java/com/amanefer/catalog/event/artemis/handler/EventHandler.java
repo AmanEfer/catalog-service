@@ -2,9 +2,9 @@ package com.amanefer.catalog.event.artemis.handler;
 
 import com.amanefer.catalog.event.dto.jms.BaseEvent;
 
-public interface EventHandler {
+public interface EventHandler<T extends BaseEvent> {
 
-    boolean isSupported(BaseEvent event);
+    Class<T> getSupportedType();
 
-    void handle(BaseEvent event);
+    void handle(T event);
 }
