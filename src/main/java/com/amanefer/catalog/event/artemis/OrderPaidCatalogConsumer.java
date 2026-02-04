@@ -1,7 +1,8 @@
 package com.amanefer.catalog.event.artemis;
 
-import com.amanefer.catalog.event.dto.jms.EnvelopeEvent;
 import com.amanefer.catalog.event.artemis.handler.EventHandler;
+import com.amanefer.catalog.event.dto.jms.BaseEvent;
+import com.amanefer.catalog.event.dto.jms.EnvelopeEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.jms.annotation.JmsListener;
@@ -20,12 +21,11 @@ public class OrderPaidCatalogConsumer {
             destination = "${app.jms.order-paid-topic}",
             containerFactory = "jmsListenerContainerFactory"
     )
-    public void listen(EnvelopeEvent envelope) {
-        log.info("Recieved envelope with type: type={}",
-                envelope.type());
+    public void listen(EnvelopeEvent<? extends BaseEvent> envelope) {
+
 
         handlers.stream()
-                .filter(handler -> handler.isSupported(envelope.type()))
+                .filter(handler -> handler.isSupported(envelope.payload()))
                 .findFirst()
                 .ifPresent(handler -> handler.handle(envelope.payload()));
     }

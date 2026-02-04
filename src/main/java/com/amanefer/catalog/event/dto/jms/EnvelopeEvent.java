@@ -5,9 +5,8 @@ import lombok.Builder;
 import java.time.Instant;
 
 @Builder
-public record EnvelopeEvent(
-        String type,
-        Object payload,
+public record EnvelopeEvent<T extends BaseEvent>(
+        T payload,
         Instant createdAt
 ) {
 }

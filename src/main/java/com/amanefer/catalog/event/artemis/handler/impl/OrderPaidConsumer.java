@@ -1,8 +1,7 @@
 package com.amanefer.catalog.event.artemis.handler.impl;
 
-import com.amanefer.catalog.event.artemis.JmsEventMapper;
-import com.amanefer.catalog.event.dto.jms.EventType;
 import com.amanefer.catalog.event.artemis.handler.EventHandler;
+import com.amanefer.catalog.event.dto.jms.BaseEvent;
 import com.amanefer.catalog.event.dto.jms.OrderPaidEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,18 +12,16 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class OrderPaidConsumer implements EventHandler {
 
-    private final JmsEventMapper mapper;
-
     @Override
-    public boolean isSupported(String eventType) {
-        return EventType.ORDER_PAID.name().equals(eventType);
+    public boolean isSupported(BaseEvent event) {
+        return event instanceof OrderPaidEvent;
     }
 
     @Override
-    public void handle(Object event) {
-        var orderPaidEvent = mapper.map(event, OrderPaidEvent.class);
+    public void handle(BaseEvent event) {
+        var orderPaidEvent = (OrderPaidEvent) event;
 
-        log.info("Handles OrderPaidEvent: orderId={}, eventId={}, seatId={}",
-                orderPaidEvent.orderId(), orderPaidEvent.eventId(),  orderPaidEvent.seatId());
+        log.info("Handled Order Paid Event: orderId={}, eventId={}, seatId={}",
+                orderPaidEvent.orderId(), orderPaidEvent.eventId(), orderPaidEvent.seatId());
     }
 }
