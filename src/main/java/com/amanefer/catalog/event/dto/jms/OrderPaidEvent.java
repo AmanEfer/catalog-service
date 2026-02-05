@@ -12,5 +12,5 @@ public record OrderPaidEvent(
         UUID eventId,
         Long seatId,
         Instant paidAt
-) implements BaseEvent {
+) implements EventMessage {
 }

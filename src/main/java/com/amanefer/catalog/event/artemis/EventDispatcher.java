@@ -1,7 +1,7 @@
 package com.amanefer.catalog.event.artemis;
 
 import com.amanefer.catalog.event.artemis.handler.EventHandler;
-import com.amanefer.catalog.event.dto.jms.BaseEvent;
+import com.amanefer.catalog.event.dto.jms.EventMessage;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 @Component
 public class EventDispatcher {
 
-    private final Map<Class<? extends BaseEvent>, EventHandler<?>> handlers;
+    private final Map<Class<? extends EventMessage>, EventHandler<?>> handlers;
 
     public EventDispatcher(List<EventHandler<?>> handlerList) {
         this.handlers = handlerList.stream()
@@ -24,8 +24,8 @@ public class EventDispatcher {
     }
 
     @SuppressWarnings("unchecked")
-    public void dispatch(BaseEvent event) {
-        EventHandler<BaseEvent> handler = (EventHandler<BaseEvent>) handlers.get(event.getClass());
+    public void dispatch(EventMessage event) {
+        EventHandler<EventMessage> handler = (EventHandler<EventMessage>) handlers.get(event.getClass());
 
         if (handler != null) {
             handler.handle(event);

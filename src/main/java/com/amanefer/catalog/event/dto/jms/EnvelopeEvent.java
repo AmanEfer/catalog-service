@@ -10,7 +10,7 @@ import java.time.Instant;
 public record EnvelopeEvent(
 
         Instant createdAt,
-        String eventType,
+        EventType eventType,
 
         @JsonTypeInfo(
                 use = JsonTypeInfo.Id.NAME,
@@ -18,8 +18,8 @@ public record EnvelopeEvent(
                 property = "eventType"
         )
         @JsonSubTypes({
-                @JsonSubTypes.Type(value = OrderPaidEvent.class, name = EventType.ORDER_PAID),
+                @JsonSubTypes.Type(value = OrderPaidEvent.class, name = EventType.Types.ORDER_PAID)
         })
-        BaseEvent payload
+        EventMessage payload
 ) {
 }
