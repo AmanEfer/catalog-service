@@ -1,4 +1,4 @@
-package com.amanefer.catalog.event.external.config.props;
+package com.amanefer.catalog.event.config.props;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

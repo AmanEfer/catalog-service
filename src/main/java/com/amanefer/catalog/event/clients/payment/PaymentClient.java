@@ -1,4 +1,4 @@
-package com.amanefer.catalog.event.external.clients.payment;
+package com.amanefer.catalog.event.clients.payment;
 
 import com.amanefer.catalog.event.dto.PaymentResponse;
 import com.amanefer.catalog.event.dto.SeatSelectionRequest;

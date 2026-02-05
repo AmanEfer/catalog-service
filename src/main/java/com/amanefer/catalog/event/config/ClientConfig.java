@@ -1,10 +1,10 @@
-package com.amanefer.catalog.event.external.config;
+package com.amanefer.catalog.event.config;
 
-import com.amanefer.catalog.event.external.clients.booking.impl.BookingFeignClient;
-import com.amanefer.catalog.event.external.clients.booking.impl.BookingRestClient;
-import com.amanefer.catalog.event.external.clients.payment.impl.PaymentFeignClient;
-import com.amanefer.catalog.event.external.clients.payment.impl.PaymentRestClient;
-import com.amanefer.catalog.event.external.config.props.ClientProperties;
+import com.amanefer.catalog.event.config.props.ClientProperties;
+import com.amanefer.catalog.event.clients.booking.impl.BookingFeignClient;
+import com.amanefer.catalog.event.clients.booking.impl.BookingRestClient;
+import com.amanefer.catalog.event.clients.payment.impl.PaymentFeignClient;
+import com.amanefer.catalog.event.clients.payment.impl.PaymentRestClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -19,7 +19,7 @@ import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 @Slf4j
 @Configuration
 @EnableConfigurationProperties(ClientProperties.class)
-@EnableFeignClients(basePackages = "com.amanefer.catalog.event.external.clients")
+@EnableFeignClients(basePackages = "com.amanefer.catalog.event.clients")
 @RequiredArgsConstructor
 public class ClientConfig {
 
