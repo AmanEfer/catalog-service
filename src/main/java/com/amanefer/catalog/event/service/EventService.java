@@ -1,14 +1,16 @@
 package com.amanefer.catalog.event.service;
 
+import com.amanefer.catalog.event.clients.booking.BookingClient;
+import com.amanefer.catalog.event.clients.payment.PaymentClient;
 import com.amanefer.catalog.event.dto.EventResponse;
 import com.amanefer.catalog.event.dto.PaymentResponse;
 import com.amanefer.catalog.event.dto.SeatSelectionRequest;
 import com.amanefer.catalog.event.dto.UserDataRequest;
-import com.amanefer.catalog.event.clients.booking.BookingClient;
-import com.amanefer.catalog.event.clients.payment.PaymentClient;
 import com.amanefer.catalog.event.mapper.EventMapper;
 import com.amanefer.catalog.event.repository.EventRepository;
 import com.amanefer.catalog.seat.dto.SeatResponse;
+import com.amanefer.catalog.seat.model.SeatStatus;
+import com.amanefer.catalog.seat.repository.SeatRepository;
 import com.amanefer.catalog.seat.service.SeatService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,7 @@ public class EventService {
     private final SeatService seatService;
     private final BookingClient bookingClient;
     private final PaymentClient paymentClient;
+    private final SeatRepository seatRepository;
 
     public List<EventResponse> getAllEvents() {
         return eventRepository.findAll().stream()
@@ -50,12 +53,23 @@ public class EventService {
     }
 
     @Transactional
-    public PaymentResponse pay(UUID eventId, Long seatId, UserDataRequest userData) {
-        var request = SeatSelectionRequest.builder()
-                .eventId(eventId)
-                .userId(userData.userId())
-                .seatId(seatId)
-                .build();
+    public PaymentResponse processSeatPayment(SeatSelectionRequest request) {
+
+        var seatHold = bookingClient.getSeatHold(request.eventId(), request.seatId())
+                .orElseThrow(() ->
+                        new IllegalStateException("Seat with ID %d wasn't hold".formatted(request.seatId())));
+
+        if (!seatHold.userId().equals(request.userId())) {
+            throw new IllegalStateException("Seat with ID %s was held by another user".formatted(request.userId()));
+        }
+
+        var seat = seatRepository.findById(request.seatId())
+                .orElseThrow(() ->
+                        new IllegalStateException("Seat %d wasn't found".formatted(request.seatId())));
+
+        if (seat.getStatus() == SeatStatus.SOLD) {
+            throw new IllegalStateException("Seat %d is already sold".formatted(request.seatId()));
+        }
 
         return paymentClient.pay(request);
     }

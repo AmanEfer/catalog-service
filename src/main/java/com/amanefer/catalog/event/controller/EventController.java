@@ -3,6 +3,7 @@ package com.amanefer.catalog.event.controller;
 import com.amanefer.catalog.event.dto.EventResponse;
 import com.amanefer.catalog.event.dto.PaymentResponse;
 import com.amanefer.catalog.event.dto.SeatHoldResponse;
+import com.amanefer.catalog.event.dto.SeatSelectionRequest;
 import com.amanefer.catalog.event.dto.UserDataRequest;
 import com.amanefer.catalog.event.service.EventService;
 import com.amanefer.catalog.seat.dto.SeatResponse;
@@ -49,12 +50,8 @@ public class EventController {
                 : ResponseEntity.status(HttpStatus.CONFLICT).body(new SeatHoldResponse(false));
     }
 
-    @PostMapping("/{eventId}/seats/{seatId}/pay")
-    public PaymentResponse pay(
-            @PathVariable("eventId") UUID eventId,
-            @PathVariable("seatId") Long seatId,
-            @RequestBody UserDataRequest userData
-    ) {
-        return eventService.pay(eventId, seatId, userData);
+    @PostMapping("/pay")
+    public PaymentResponse pay(@RequestBody SeatSelectionRequest request) {
+        return eventService.processSeatPayment(request);
     }
 }
