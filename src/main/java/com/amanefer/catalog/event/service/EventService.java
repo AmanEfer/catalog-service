@@ -8,6 +8,9 @@ import com.amanefer.catalog.event.dto.SeatSelectionRequest;
 import com.amanefer.catalog.event.dto.UserDataRequest;
 import com.amanefer.catalog.event.mapper.EventMapper;
 import com.amanefer.catalog.event.repository.EventRepository;
+import com.amanefer.catalog.exception.SeatHoldingException;
+import com.amanefer.catalog.exception.SeatNotFoundException;
+import com.amanefer.catalog.exception.SeatSoldException;
 import com.amanefer.catalog.seat.dto.SeatResponse;
 import com.amanefer.catalog.seat.model.SeatStatus;
 import com.amanefer.catalog.seat.repository.SeatRepository;
@@ -57,18 +60,18 @@ public class EventService {
 
         var seatHold = bookingClient.getSeatHold(request.eventId(), request.seatId())
                 .orElseThrow(() ->
-                        new IllegalStateException("Seat with ID %d wasn't hold".formatted(request.seatId())));
+                        new SeatHoldingException("Seat with ID %d wasn't hold".formatted(request.seatId())));
 
         if (!seatHold.userId().equals(request.userId())) {
-            throw new IllegalStateException("Seat with ID %s was held by another user".formatted(request.userId()));
+            throw new SeatHoldingException("Seat with ID %s was held by another user".formatted(request.userId()));
         }
 
         var seat = seatRepository.findById(request.seatId())
                 .orElseThrow(() ->
-                        new IllegalStateException("Seat %d wasn't found".formatted(request.seatId())));
+                        new SeatNotFoundException("Seat %d wasn't found".formatted(request.seatId())));
 
         if (seat.getStatus() == SeatStatus.SOLD) {
-            throw new IllegalStateException("Seat %d is already sold".formatted(request.seatId()));
+            throw new SeatSoldException("Seat %d is already sold".formatted(request.seatId()));
         }
 
         return paymentClient.pay(request);

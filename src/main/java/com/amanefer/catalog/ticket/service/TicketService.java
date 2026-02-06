@@ -2,6 +2,9 @@ package com.amanefer.catalog.ticket.service;
 
 import com.amanefer.catalog.event.dto.jms.OrderPaidEvent;
 import com.amanefer.catalog.event.repository.EventRepository;
+import com.amanefer.catalog.exception.EventNotFoundException;
+import com.amanefer.catalog.exception.SeatNotFoundException;
+import com.amanefer.catalog.exception.TicketProcessingException;
 import com.amanefer.catalog.seat.repository.SeatRepository;
 import com.amanefer.catalog.ticket.model.Ticket;
 import com.amanefer.catalog.ticket.repository.TicketRepository;
@@ -23,18 +26,18 @@ public class TicketService {
     @Transactional
     public void createTicket(OrderPaidEvent orderPaidEvent) {
         if (ticketRepository.existsByOrderId(orderPaidEvent.orderId())) {
-            throw new IllegalStateException("Ticket with ID %s already was processed"
+            throw new TicketProcessingException("Ticket with ID %s already was processed"
                     .formatted(orderPaidEvent.orderId()));
         }
 
         var event = eventRepository.findById(orderPaidEvent.eventId())
                 .orElseThrow(() ->
-                        new IllegalStateException("Event with ID %s not found"
+                        new EventNotFoundException("Event with ID %s not found"
                                 .formatted(orderPaidEvent.eventId())));
 
         var seat = seatRepository.findById(orderPaidEvent.seatId())
                 .orElseThrow(() ->
-                        new IllegalStateException("Seat with ID %s not found"
+                        new SeatNotFoundException("Seat with ID %s not found"
                                 .formatted(orderPaidEvent.seatId())));
 
         seat.markAsSold();

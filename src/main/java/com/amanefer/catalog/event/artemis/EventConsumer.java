@@ -18,7 +18,7 @@ public class EventConsumer {
             containerFactory = "jmsListenerContainerFactory"
     )
     public void listen(EnvelopeEvent envelope) {
-        log.info("Recieved event with: type={}", envelope.eventType());
+        log.info("Received event with: type={}", envelope.eventType());
 
         eventDispatcher.dispatch(envelope.payload());
     }
