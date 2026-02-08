@@ -1,6 +1,6 @@
-package com.amanefer.catalog.event.artemis.handler;
+package com.amanefer.catalog.event.messaging.handler;
 
-import com.amanefer.catalog.event.dto.jms.EventMessage;
+import com.amanefer.catalog.event.dto.messaging.EventMessage;
 
 public interface EventHandler<T extends EventMessage> {
 

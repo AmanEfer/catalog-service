@@ -1,7 +1,7 @@
-package com.amanefer.catalog.event.artemis.handler.impl;
+package com.amanefer.catalog.event.messaging.handler.impl;
 
-import com.amanefer.catalog.event.artemis.handler.EventHandler;
-import com.amanefer.catalog.event.dto.jms.OrderPaidEvent;
+import com.amanefer.catalog.event.dto.messaging.OrderPaidEvent;
+import com.amanefer.catalog.event.messaging.handler.EventHandler;
 import com.amanefer.catalog.ticket.service.TicketService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
