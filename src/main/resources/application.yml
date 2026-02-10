@@ -10,6 +10,17 @@ spring:
         show_sql: true
         format_sql: true
 
+  kafka:
+    consumer:
+      group-id: catalog-service-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: com.amanefer.catalog.event.dto.messaging
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.amanefer.catalog.event.dto.messaging.EnvelopeEvent
+
 clients:
   implementation: feign
 

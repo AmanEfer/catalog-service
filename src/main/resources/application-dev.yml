@@ -21,4 +21,3 @@ messaging:
 
   kafka:
     bootstrap-servers: kafka:9092
-    group-id: catalog-service-group
