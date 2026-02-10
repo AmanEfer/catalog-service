@@ -1,7 +1,7 @@
-package com.amanefer.catalog.event.artemis;
+package com.amanefer.catalog.event.messaging;
 
-import com.amanefer.catalog.event.artemis.handler.EventHandler;
-import com.amanefer.catalog.event.dto.jms.EventMessage;
+import com.amanefer.catalog.event.dto.messaging.EventMessage;
+import com.amanefer.catalog.event.messaging.handler.EventHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

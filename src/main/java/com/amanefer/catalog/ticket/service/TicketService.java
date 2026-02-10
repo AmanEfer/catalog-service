@@ -1,9 +1,10 @@
 package com.amanefer.catalog.ticket.service;
 
-import com.amanefer.catalog.event.dto.jms.OrderPaidEvent;
+import com.amanefer.catalog.event.dto.messaging.OrderPaidEvent;
 import com.amanefer.catalog.event.repository.EventRepository;
 import com.amanefer.catalog.exception.EventNotFoundException;
 import com.amanefer.catalog.exception.SeatNotFoundException;
+import com.amanefer.catalog.exception.TicketPaidException;
 import com.amanefer.catalog.exception.TicketProcessingException;
 import com.amanefer.catalog.seat.repository.SeatRepository;
 import com.amanefer.catalog.ticket.model.Ticket;
@@ -28,6 +29,10 @@ public class TicketService {
         if (ticketRepository.existsByOrderId(orderPaidEvent.orderId())) {
             throw new TicketProcessingException("Ticket with ID %s already was processed"
                     .formatted(orderPaidEvent.orderId()));
+        }
+
+        if (ticketRepository.existsByEventIdAndSeatId(orderPaidEvent.eventId(), orderPaidEvent.seatId())) {
+            throw new TicketPaidException("Ticket was already paid");
         }
 
         var event = eventRepository.findById(orderPaidEvent.eventId())

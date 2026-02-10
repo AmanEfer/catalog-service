@@ -1,4 +1,4 @@
-package com.amanefer.catalog.event.dto.jms;
+package com.amanefer.catalog.event.dto.messaging;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;

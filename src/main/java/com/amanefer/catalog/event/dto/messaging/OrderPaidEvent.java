@@ -1,4 +1,4 @@
-package com.amanefer.catalog.event.dto.jms;
+package com.amanefer.catalog.event.dto.messaging;
 
 import lombok.Builder;
 

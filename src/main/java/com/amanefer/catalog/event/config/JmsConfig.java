@@ -1,10 +1,10 @@
 package com.amanefer.catalog.event.config;
 
-import com.amanefer.catalog.event.config.props.JmsProperties;
+import com.amanefer.catalog.event.config.props.MessagingProperties;
 import jakarta.jms.ConnectionFactory;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import lombok.RequiredArgsConstructor;
+import org.apache.activemq.artemis.jms.client.ActiveMQConnectionFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jms.annotation.EnableJms;
@@ -13,30 +13,42 @@ import org.springframework.jms.support.converter.JacksonJsonMessageConverter;
 import org.springframework.jms.support.converter.MessageConverter;
 import org.springframework.jms.support.converter.MessageType;
 
-@Slf4j
 @Configuration
 @EnableJms
-@EnableConfigurationProperties(JmsProperties.class)
+@RequiredArgsConstructor
+@ConditionalOnProperty(
+        prefix = "messaging",
+        name = "broker",
+        havingValue = "artemis"
+)
 public class JmsConfig {
 
+    private final MessagingProperties properties;
+
     @Bean
-    public MessageConverter messageConverter(JmsProperties jmsProperties) {
+    public ConnectionFactory connectionFactory() {
+        return new ActiveMQConnectionFactory(
+                properties.jms().brokerUrl(),
+                properties.jms().user(),
+                properties.jms().password()
+        );
+    }
+
+    @Bean
+    public MessageConverter messageConverter() {
         var converter = new JacksonJsonMessageConverter();
         converter.setTargetType(MessageType.TEXT);
         converter.setTypeIdPropertyName("_type");
-        converter.setTypeIdMappings(jmsProperties.typeMappings());
+        converter.setTypeIdMappings(properties.jms().typeMappings());
 
         return converter;
     }
 
     @Bean
-    public DefaultJmsListenerContainerFactory jmsListenerContainerFactory(
-            @Qualifier("jmsConnectionFactory") ConnectionFactory connectionFactory,
-            MessageConverter messageConverter
-    ) {
+    public DefaultJmsListenerContainerFactory jmsListenerContainerFactory() {
         var factory = new DefaultJmsListenerContainerFactory();
-        factory.setConnectionFactory(connectionFactory);
-        factory.setMessageConverter(messageConverter);
+        factory.setConnectionFactory(connectionFactory());
+        factory.setMessageConverter(messageConverter());
         factory.setPubSubDomain(true);
 
         return factory;

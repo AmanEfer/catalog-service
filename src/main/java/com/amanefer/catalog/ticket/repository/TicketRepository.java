@@ -8,4 +8,6 @@ import java.util.UUID;
 public interface TicketRepository extends JpaRepository<Ticket, UUID> {
 
     boolean existsByOrderId(UUID orderId);
+
+    boolean existsByEventIdAndSeatId(UUID eventId, Long seatId);
 }
