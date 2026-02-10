@@ -5,19 +5,17 @@ spring:
     username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
 
+  artemis:
+    mode: native
+    broker-url: tcp://localhost:61616
+    user: ${ARTEMIS_USER}
+    password: ${ARTEMIS_PASSWORD}
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
 clients:
   booking-service:
     base-url: http://localhost:8081
   payment-service:
     base-url: http://localhost:8082
-
-messaging:
-  jms:
-    broker-url: tcp://localhost:61616
-    user: ${ARTEMIS_USER}
-    password: ${ARTEMIS_PASSWORD}
-    type-mappings:
-      order-paid: "com.amanefer.catalog.event.dto.messaging.EnvelopeEvent"
-
-  kafka:
-    bootstrap-servers: localhost:9092

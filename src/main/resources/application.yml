@@ -25,5 +25,7 @@ clients:
   implementation: feign
 
 messaging:
-  broker: kafka
+  broker: artemis
   topic: "order.paid.topic"
+  type-mappings:
+    order-paid: com.amanefer.catalog.event.dto.messaging.EnvelopeEvent
