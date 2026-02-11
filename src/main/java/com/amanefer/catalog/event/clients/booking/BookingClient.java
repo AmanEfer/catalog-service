@@ -11,6 +11,4 @@ public interface BookingClient {
     boolean holdSeat(SeatSelectionRequest request);
 
     Optional<SeatHold> getSeatHold(UUID eventId, Long seatId);
-
-    void releaseSeat(UUID eventId, Long seatId);
 }
